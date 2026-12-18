@@ -53,12 +53,22 @@ img {
 .photo-section {
     display: flex;
     align-items: center;
+    justify-content : center
     gap: 20px;
 }
 .photo-section p {
     font-size: 30px;
     font-weight: bold;
     color : darkgreen;
+}
+.content iframe {
+    display: block;
+    margin: 20px auto;
+    max-width: 100%;
+}
+
+.content h2 {
+    text-align: center;
 }
     
 
