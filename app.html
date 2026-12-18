@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drive Lab | Golf Calculator</title>
+
+<style>
+    body {
+        background: #10251e;
+        color: white;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 25px;
+    }
+
+    .container {
+        max-width: 750px;
+        margin: auto;
+    }
+
+    h1 {
+        color: #91ed9c;
+        letter-spacing: 4px;
+        font-size: 42px;
+    }
+
+    a {
+        color: #91ed9c;
+    }
+
+    .panel {
+        background: #203c30;
+        padding: 25px;
+        border-radius: 12px;
+        margin-top: 25px;
+    }
+
+    label {
+        display: block;
+        margin-top: 18px;
+    }
+
+    input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px;
+        margin-top: 8px;
+        border-radius: 6px;
+        border: none;
+        font-size: 16px;
+    }
+
+    button {
+        background: #91ed9c;
+        color: #10251e;
+        padding: 15px;
+        border: none;
+        border-radius: 6px;
+        width: 100%;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 25px;
+    }
+
+    button:hover {
+        background: #b5ffc0;
+    }
+
+    .results {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .stat {
+        background: #10251e;
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+    }
+
+    .number {
+        color: #91ed9c;
+        font-size: 32px;
+        font-weight: bold;
+    }
+
+    svg {
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .note {
+        color: #b7d2c2;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="scratch.html">← Back to Science of Golf</a>
+
+    <h1>DRIVE LAB</h1>
+    <p>Explore the science behind your driving distance.</p>
+
+    <div class="panel">
+
+        <label for="speed">Clubhead Speed (mph)</label>
+        <input id="speed" type="number" value="120" min="40" max="160">
+
+        <label for="smash">Smash Factor</label>
+        <input id="smash" type="number" value="1.50" min="1" max="1.50" step="0.01">
+
+        <label for="launch">Launch Angle (degrees)</label>
+        <input id="launch" type="number" value="12" min="1" max="35">
+
+        <label for="spin">Backspin (RPM)</label>
+        <input id="spin" type="number" value="2200" min="500" max="6000">
+
+        <label for="elevation">Elevation (feet above sea level)</label>
+        <input id="elevation" type="number" value="0" min="0" max="12000">
+
+        <button onclick="calculate()">Calculate Distance</button>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>Launch Monitor Results</h2>
+
+        <div class="results">
+
+            <div class="stat">
+                <p>Ball Speed</p>
+                <div class="number" id="ballSpeed">--</div>
+                <p>mph</p>
+            </div>
+
+            <div class="stat">
+                <p>Carry Distance</p>
+                <div class="number" id="carry">--</div>
+                <p>yards</p>
+            </div>
+
+            <div class="stat">
+                <p>Total Distance</p>
+                <div class="number" id="total">--</div>
+                <p>yards</p>
+            </div>
+
+            <div class="stat">
+                <p>Rollout</p>
+                <div class="number" id="roll">--</div>
+                <p>yards</p>
+            </div>
+
+        </div>
+
+        <h3>Illustrative Ball Flight</h3>
+
+        <svg viewBox="0 0 600 200">
+            <line x1="10" y1="180" x2="590" y2="180"
+                  stroke="#789884" stroke-width="2"/>
+
+            <path id="trajectory"
+                  d="M20 180 Q280 0 550 180"
+                  stroke="#91ed9c"
+                  stroke-width="3"
+                  stroke-dasharray="8 5"
+                  fill="none"/>
+
+            <circle cx="20" cy="180" r="5" fill="white"/>
+
+            <circle id="landing" cx="550" cy="180"
+                    r="5" fill="#91ed9c"/>
+        </svg>
+
+        <h3>Performance Feedback</h3>
+        <p id="feedback">Enter your numbers to get feedback.</p>
+
+        <p class="note">
+            This educational calculator uses simplified estimates.
+            Actual distance depends on weather, equipment, strike
+            quality, ball aerodynamics and ground conditions.
+            The trajectory is illustrative and not to scale.
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+function calculate() {
+
+    let speed = Number(document.getElementById("speed").value);
+    let smash = Number(document.getElementById("smash").value);
+    let launch = Number(document.getElementById("launch").value);
+    let spin = Number(document.getElementById("spin").value);
+    let elevation = Number(document.getElementById("elevation").value);
+
+    if (speed < 40 || speed > 160 ||
+        smash < 1 || smash > 1.5 ||
+        launch < 1 || launch > 35 ||
+        spin < 500 || spin > 6000 ||
+        elevation < 0 || elevation > 12000) {
+
+        alert("Please enter values within the allowed ranges.");
+        return;
+    }
+
+    let ballSpeed = speed * smash;
+
+    let launchFactor = Math.max(
+        0.55, 1 - Math.abs(launch - 13) * 0.015
+    );
+
+    let spinFactor = Math.max(
+        0.65, 1 - Math.abs(spin - 2300) / 15000
+    );
+
+    let elevationFactor = 1 + elevation / 1000 * 0.012;
+
+    let carry = ballSpeed * 1.72 *
+        launchFactor * spinFactor * elevationFactor;
+
+    let roll = Math.max(
+        5, 25 - (spin - 2000) / 150 - (launch - 12)
+    );
+
+    let total = carry + roll;
+
+    document.getElementById("ballSpeed").textContent =
+        ballSpeed.toFixed(1);
+
+    document.getElementById("carry").textContent =
+        Math.round(carry);
+
+    document.getElementById("total").textContent =
+        Math.round(total);
+
+    document.getElementById("roll").textContent =
+        Math.round(roll);
+
+    let feedback = [];
+
+    if (smash < 1.45) {
+        feedback.push("Improve centered contact to increase ball speed.");
+    }
+
+    if (launch < 10) {
+        feedback.push("Experiment with a higher launch angle.");
+    }
+
+    if (launch > 16) {
+        feedback.push("Experiment with a lower launch angle.");
+    }
+
+    if (spin > 3000) {
+        feedback.push("Reducing excessive backspin may improve distance.");
+    }
+
+    if (spin < 1700) {
+        feedback.push("Additional backspin may help maintain carry.");
+    }
+
+    if (feedback.length === 0) {
+        feedback.push("Your numbers are within a reasonable driver performance range.");
+    }
+
+    document.getElementById("feedback").textContent =
+        feedback.join(" ");
+
+    let end = Math.min(580, 20 + carry * 1.25);
+    let height = Math.max(-80, 180 - launch * 14);
+
+    document.getElementById("trajectory").setAttribute(
+        "d",
+        `M20 180 Q${(end + 20) / 2} ${height} ${end} 180`
+    );
+
+    document.getElementById("landing").setAttribute("cx", end);
+
+}
+
+calculate();
+
+</script>
+
+</body>
+</html>
