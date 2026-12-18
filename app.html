@@ -1,298 +1,147 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Drive Lab | Golf Calculator</title>
-
+<title>Golf Flight Lab | Distance Calculator</title>
 <style>
-    body {
-        background: #10251e;
-        color: white;
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 25px;
-    }
-
-    .container {
-        max-width: 750px;
-        margin: auto;
-    }
-
-    h1 {
-        color: #91ed9c;
-        letter-spacing: 4px;
-        font-size: 42px;
-    }
-
-    a {
-        color: #91ed9c;
-    }
-
-    .panel {
-        background: #203c30;
-        padding: 25px;
-        border-radius: 12px;
-        margin-top: 25px;
-    }
-
-    label {
-        display: block;
-        margin-top: 18px;
-    }
-
-    input {
-        width: 100%;
-        box-sizing: border-box;
-        padding: 12px;
-        margin-top: 8px;
-        border-radius: 6px;
-        border: none;
-        font-size: 16px;
-    }
-
-    button {
-        background: #91ed9c;
-        color: #10251e;
-        padding: 15px;
-        border: none;
-        border-radius: 6px;
-        width: 100%;
-        font-size: 18px;
-        font-weight: bold;
-        cursor: pointer;
-        margin-top: 25px;
-    }
-
-    button:hover {
-        background: #b5ffc0;
-    }
-
-    .results {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
-    }
-
-    .stat {
-        background: #10251e;
-        padding: 20px;
-        border-radius: 8px;
-        text-align: center;
-    }
-
-    .number {
-        color: #91ed9c;
-        font-size: 32px;
-        font-weight: bold;
-    }
-
-    svg {
-        width: 100%;
-        margin-top: 20px;
-    }
-
-    .note {
-        color: #b7d2c2;
-        font-size: 13px;
-        line-height: 1.6;
-    }
+:root{--green:#173d2b;--green2:#285943;--mint:#dcebdc;--ink:#24382b;--muted:#65736b;--paper:#f4f6ef;--line:#dce4d9;--gold:#c7a66b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif}button,input,select{font:inherit}button,a,input,select{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a67b33;outline-offset:3px}
+nav{background:var(--green);color:white;padding:14px max(20px,calc((100vw - 1240px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}nav strong{font-size:18px;letter-spacing:.02em}nav div{display:flex;gap:20px}nav a{color:#e4eee5;text-decoration:none;font-size:14px}nav a:hover{text-decoration:underline}
+header{padding:38px 24px 30px;background:linear-gradient(110deg,#173d2b,#30694d);color:white}header>div{max-width:1200px;margin:auto;display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap}h1{font-size:clamp(33px,5vw,52px);letter-spacing:-.045em;margin:0 0 8px}header p{margin:0;color:#d7e8dc;line-height:1.5;max-width:650px}.hero-note{font-size:13px;color:#d0e3d3;border-left:1px solid #799783;padding-left:16px}
+main{max-width:1240px;margin:24px auto;padding:0 20px 40px}.layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:0 4px 16px #173d2b08}.panel h2{font-size:19px;margin:0 0 18px;letter-spacing:-.025em}.control{margin:20px 0}.control label{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;margin-bottom:9px}.control output{font-size:15px;color:var(--green2);font-variant-numeric:tabular-nums}.control input[type=range]{width:100%;accent-color:var(--green2);height:18px;margin:0;cursor:pointer}.range-ends{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:3px}.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.presets button{background:#f2f6ef;border:1px solid var(--line);border-radius:7px;color:var(--green);font-size:12px;padding:9px 4px}.presets button:hover{background:var(--mint)}.action{background:var(--green);color:#fff;border:1px solid var(--green);border-radius:8px;padding:12px 15px;font-weight:bold}.action:hover{background:#30694d}.secondary{border:1px solid var(--line);background:white;border-radius:8px;color:var(--green);padding:10px 13px;font-weight:bold}.secondary:hover{background:var(--paper)}.actions{display:flex;gap:8px;flex-wrap:wrap}.wide{width:100%}.small-note{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 0 0}.results{display:grid;gap:18px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{background:white;border:1px solid var(--line);border-radius:12px;padding:17px 16px}.metric.primary{background:var(--green);color:white;border-color:var(--green)}.metric .name{font-size:12px;font-weight:bold;letter-spacing:.025em;color:var(--muted)}.metric.primary .name{color:#c9e0cf}.metric strong{display:block;font-size:clamp(27px,4vw,42px);margin:7px 0 0;font-variant-numeric:tabular-nums;letter-spacing:-.055em}.metric strong span{font-size:14px;letter-spacing:0;font-weight:normal}.chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.chart-head h2{margin:0}.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);flex-wrap:wrap}.dot{width:9px;height:9px;display:inline-block;border-radius:50%;background:var(--green2);margin-right:5px}.dot.gold{background:var(--gold)}canvas{width:100%;height:300px;display:block;margin-top:12px;border-radius:8px;background:#f8faf5}.submetrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--line);padding-top:15px;margin-top:12px}.submetrics span{font-size:12px;color:var(--muted);display:block}.submetrics strong{display:block;font-size:19px;margin-top:4px}.insight{background:#edf4e9;border:1px solid #d9e6d6;border-radius:10px;padding:15px;line-height:1.5;font-size:14px}.insight strong{display:block;margin-bottom:4px}.history{overflow-x:auto}.history h2{margin-bottom:4px}.history p{margin:0 0 16px}.history table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}.history th,.history td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}.history th{font-weight:normal;color:var(--muted)}.history td:last-child{text-align:right}.history table button{border:0;background:transparent;text-decoration:underline;color:var(--green);font-size:12px;padding:4px}.empty{padding:16px 0;color:var(--muted);font-size:14px}footer{text-align:center;font-size:12px;color:var(--muted);margin:25px 0;line-height:1.5}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.control{margin:16px 0}.controls-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}}@media(max-width:480px){main{padding:0 12px 25px}.panel{padding:16px}.metric{padding:12px 8px}.metric strong{font-size:28px}.metric strong span{display:block;font-size:12px;margin-top:3px}.controls-grid{grid-template-columns:1fr}canvas{height:240px}nav div{gap:13px}.submetrics strong{font-size:16px}}
 </style>
 </head>
-
 <body>
-
-<div class="container">
-
-    <a href="scratch.html">← Back to Science of Golf</a>
-
-    <h1>DRIVE LAB</h1>
-    <p>Explore the science behind your driving distance.</p>
-
-    <div class="panel">
-
-        <label for="speed">Clubhead Speed (mph)</label>
-        <input id="speed" type="number" value="120" min="40" max="160">
-
-        <label for="smash">Smash Factor</label>
-        <input id="smash" type="number" value="1.50" min="1" max="1.50" step="0.01">
-
-        <label for="launch">Launch Angle (degrees)</label>
-        <input id="launch" type="number" value="12" min="1" max="35">
-
-        <label for="spin">Backspin (RPM)</label>
-        <input id="spin" type="number" value="2200" min="500" max="6000">
-
-        <label for="elevation">Elevation (feet above sea level)</label>
-        <input id="elevation" type="number" value="0" min="0" max="12000">
-
-        <button onclick="calculate()">Calculate Distance</button>
-
-    </div>
-
-    <div class="panel">
-
-        <h2>Launch Monitor Results</h2>
-
-        <div class="results">
-
-            <div class="stat">
-                <p>Ball Speed</p>
-                <div class="number" id="ballSpeed">--</div>
-                <p>mph</p>
-            </div>
-
-            <div class="stat">
-                <p>Carry Distance</p>
-                <div class="number" id="carry">--</div>
-                <p>yards</p>
-            </div>
-
-            <div class="stat">
-                <p>Total Distance</p>
-                <div class="number" id="total">--</div>
-                <p>yards</p>
-            </div>
-
-            <div class="stat">
-                <p>Rollout</p>
-                <div class="number" id="roll">--</div>
-                <p>yards</p>
-            </div>
-
-        </div>
-
-        <h3>Illustrative Ball Flight</h3>
-
-        <svg viewBox="0 0 600 200">
-            <line x1="10" y1="180" x2="590" y2="180"
-                  stroke="#789884" stroke-width="2"/>
-
-            <path id="trajectory"
-                  d="M20 180 Q280 0 550 180"
-                  stroke="#91ed9c"
-                  stroke-width="3"
-                  stroke-dasharray="8 5"
-                  fill="none"/>
-
-            <circle cx="20" cy="180" r="5" fill="white"/>
-
-            <circle id="landing" cx="550" cy="180"
-                    r="5" fill="#91ed9c"/>
-        </svg>
-
-        <h3>Performance Feedback</h3>
-        <p id="feedback">Enter your numbers to get feedback.</p>
-
-        <p class="note">
-            This educational calculator uses simplified estimates.
-            Actual distance depends on weather, equipment, strike
-            quality, ball aerodynamics and ground conditions.
-            The trajectory is illustrative and not to scale.
-        </p>
-
-    </div>
-
+<nav><strong>Golf Flight Lab</strong><div><a href="scratch.html">Golf page</a><a href="index.html">Résumé</a></div></nav>
+<header><div><div><h1>Dial in your drive.</h1><p>Explore how swing speed, launch conditions, and weather affect the flight of a golf ball.</p></div><div class="hero-note">Interactive distance simulator<br>Illustrative estimates • driver shots</div></div></header>
+<main>
+<div class="layout">
+<section class="panel" aria-label="Shot settings">
+<h2>Shot settings</h2>
+<div class="presets"><button type="button" data-preset="casual">Casual</button><button type="button" data-preset="tour">Advanced</button><button type="button" data-preset="fast">Long hitter</button></div>
+<div class="controls-grid" id="controls"></div>
+<div class="actions"><button class="action wide" id="launch">Launch shot</button><button class="secondary" id="compare">Set comparison</button><button class="secondary" id="reset">Reset</button></div>
+<p class="small-note">Adjust any setting to update the estimated flight instantly. Launch to animate and save the shot.</p>
+</section>
+<div class="results">
+<section class="metrics" aria-label="Estimated shot results" aria-live="polite">
+<div class="metric"><div class="name">BALL SPEED</div><strong id="ball">—</strong></div>
+<div class="metric primary"><div class="name">CARRY DISTANCE</div><strong id="carry">—</strong></div>
+<div class="metric"><div class="name">TOTAL DISTANCE</div><strong id="total">—</strong></div>
+</section>
+<section class="panel">
+<div class="chart-head"><h2>Flight trajectory</h2><div class="legend"><span><i class="dot"></i>Current shot</span><span id="comparisonLabel" hidden><i class="dot gold"></i>Comparison</span></div></div>
+<canvas id="trajectory" role="img" aria-label="Golf ball flight trajectory chart"></canvas>
+<div class="submetrics"><div><span>Peak height</span><strong id="peak">—</strong></div><div><span>Hang time</span><strong id="time">—</strong></div><div><span>Landing angle</span><strong id="landing">—</strong></div></div>
+</section>
+<div class="insight" id="insight" aria-live="polite"></div>
+<section class="panel history"><div class="chart-head"><h2>Shot history</h2><button class="secondary" id="clear">Clear</button></div><p class="small-note">Launch a shot to record it. Select a saved shot to restore its settings.</p><div id="history"></div></section>
 </div>
-
+</div>
+<footer>Educational simulation, not a calibrated launch monitor. Carry and rollout are estimates based on a simplified aerodynamic model and level ground; actual results vary with equipment, strike, weather, and turf.</footer>
+</main>
 <script>
-
-function calculate() {
-
-    let speed = Number(document.getElementById("speed").value);
-    let smash = Number(document.getElementById("smash").value);
-    let launch = Number(document.getElementById("launch").value);
-    let spin = Number(document.getElementById("spin").value);
-    let elevation = Number(document.getElementById("elevation").value);
-
-    if (speed < 40 || speed > 160 ||
-        smash < 1 || smash > 1.5 ||
-        launch < 1 || launch > 35 ||
-        spin < 500 || spin > 6000 ||
-        elevation < 0 || elevation > 12000) {
-
-        alert("Please enter values within the allowed ranges.");
-        return;
-    }
-
-    let ballSpeed = speed * smash;
-
-    let launchFactor = Math.max(
-        0.55, 1 - Math.abs(launch - 13) * 0.015
-    );
-
-    let spinFactor = Math.max(
-        0.65, 1 - Math.abs(spin - 2300) / 15000
-    );
-
-    let elevationFactor = 1 + elevation / 1000 * 0.012;
-
-    let carry = ballSpeed * 1.72 *
-        launchFactor * spinFactor * elevationFactor;
-
-    let roll = Math.max(
-        5, 25 - (spin - 2000) / 150 - (launch - 12)
-    );
-
-    let total = carry + roll;
-
-    document.getElementById("ballSpeed").textContent =
-        ballSpeed.toFixed(1);
-
-    document.getElementById("carry").textContent =
-        Math.round(carry);
-
-    document.getElementById("total").textContent =
-        Math.round(total);
-
-    document.getElementById("roll").textContent =
-        Math.round(roll);
-
-    let feedback = [];
-
-    if (smash < 1.45) {
-        feedback.push("Improve centered contact to increase ball speed.");
-    }
-
-    if (launch < 10) {
-        feedback.push("Experiment with a higher launch angle.");
-    }
-
-    if (launch > 16) {
-        feedback.push("Experiment with a lower launch angle.");
-    }
-
-    if (spin > 3000) {
-        feedback.push("Reducing excessive backspin may improve distance.");
-    }
-
-    if (spin < 1700) {
-        feedback.push("Additional backspin may help maintain carry.");
-    }
-
-    if (feedback.length === 0) {
-        feedback.push("Your numbers are within a reasonable driver performance range.");
-    }
-
-    document.getElementById("feedback").textContent =
-        feedback.join(" ");
-
-    let end = Math.min(580, 20 + carry * 1.25);
-    let height = Math.max(-80, 180 - launch * 14);
-
-    document.getElementById("trajectory").setAttribute(
-        "d",
-        `M20 180 Q${(end + 20) / 2} ${height} ${end} 180`
-    );
-
-    document.getElementById("landing").setAttribute("cx", end);
-
+"use strict";
+const specs=[
+ {id:"speed",label:"Clubhead speed",min:65,max:150,step:1,value:120,unit:" mph"},
+ {id:"smash",label:"Smash factor",min:1.15,max:1.50,step:.01,value:1.47,unit:"",digits:2},
+ {id:"angle",label:"Launch angle",min:5,max:25,step:.5,value:13,unit:"°",digits:1},
+ {id:"spin",label:"Backspin",min:1000,max:4500,step:100,value:2400,unit:" rpm"},
+ {id:"altitude",label:"Elevation",min:0,max:8000,step:100,value:4500,unit:" ft"},
+ {id:"wind",label:"Wind (tailwind +)",min:-25,max:25,step:1,value:0,unit:" mph"}
+];
+const $=id=>document.getElementById(id);
+const presets={casual:{speed:90,smash:1.40,angle:14,spin:3000,altitude:0,wind:0},tour:{speed:113,smash:1.48,angle:12,spin:2500,altitude:0,wind:0},fast:{speed:125,smash:1.49,angle:14,spin:2200,altitude:4500,wind:0}};
+let comparison=null,current=null,shots=[],frame=0,animationStart=0;
+for(const s of specs){
+ const wrap=document.createElement("div");wrap.className="control";
+ wrap.innerHTML='<label for="'+s.id+'">'+s.label+'<output id="'+s.id+'Value" for="'+s.id+'"></output></label><input type="range" id="'+s.id+'" min="'+s.min+'" max="'+s.max+'" step="'+s.step+'" value="'+s.value+'"><div class="range-ends"><span>'+s.min+s.unit+'</span><span>'+s.max+s.unit+'</span></div>';
+ $("controls").appendChild(wrap);
+ $(s.id).addEventListener("input",update);
 }
-
-calculate();
-
+function getSettings(){return Object.fromEntries(specs.map(s=>[s.id,Number($(s.id).value)]));}
+function setSettings(p){for(const s of specs)$(s.id).value=p[s.id];update();}
+function simulate(p){
+ // Numerical flight model: gravity, quadratic drag and approximate backspin lift.
+ // Coefficients are intentionally simplified; outputs are illustrative, not fitted to launch monitor data.
+ const ball=p.speed*p.smash, v=ball*.44704, theta=p.angle*Math.PI/180;
+ const rho=1.225*Math.exp(-p.altitude*.3048/8500), area=Math.PI*.021335**2, mass=.04593;
+ const k=.5*rho*area/mass, wind=p.wind*.44704, dt=.015;
+ let x=0,y=0,vx=v*Math.cos(theta),vy=v*Math.sin(theta),t=0,peak=0,points=[{x:0,y:0,t:0}];
+ while(t<20){
+   const rel=vx-wind, mag=Math.hypot(rel,vy), spin=p.spin*Math.exp(-t/18);
+   const cd=.235, cl=Math.min(.30, .000077*spin);
+   const ax=-k*mag*(cd*rel+cl*vy);
+   const ay=-9.80665+k*mag*(cl*rel-cd*vy);
+   const ox=x,oy=y,ot=t;
+   vx+=ax*dt;vy+=ay*dt;x+=vx*dt;y+=vy*dt;t+=dt;
+   if(y<=0 && t>dt){const f=oy/(oy-y);x=ox+(x-ox)*f;t=ot+dt*f;points.push({x:x/.9144,y:0,t});break;}
+   peak=Math.max(peak,y);points.push({x:x/.9144,y:y/.9144,t});
+ }
+ const carry=Math.max(0,x/.9144), landing=Math.atan2(-vy,Math.max(1,vx))*180/Math.PI;
+ // Heuristic rollout on a medium-firm fairway, less for steep landing.
+ const roll=Math.max(3,Math.min(35,Math.max(0,vx)*1.05*(1-landing/85)));
+ return {ball,carry,total:carry+roll,peak:peak/.3048,time:t,landing,points};
+}
+function update(){
+ cancelAnimationFrame(frame);
+ const p=getSettings();for(const s of specs){let val=p[s.id];$(s.id+"Value").textContent=(s.digits!==undefined?val.toFixed(s.digits):val.toLocaleString("en-US"))+s.unit;}
+ current={settings:p,result:simulate(p)};
+ const r=current.result;
+ $("ball").innerHTML=Math.round(r.ball)+' <span>mph</span>';
+ $("carry").innerHTML=Math.round(r.carry)+' <span>yd</span>';
+ $("total").innerHTML=Math.round(r.total)+' <span>yd</span>';
+ $("peak").textContent=Math.round(r.peak)+" ft";$("time").textContent=r.time.toFixed(1)+" s";$("landing").textContent=Math.round(r.landing)+"°";
+ $("comparisonLabel").hidden=!comparison;
+ if(comparison){const delta=Math.round(r.carry-comparison.result.carry);$("insight").innerHTML="<strong>Compared with your baseline</strong>"+(delta===0?"The estimated carry is unchanged.":Math.abs(delta)+" yards "+(delta>0?"farther":"shorter")+" in the air.")+" Adjust your settings to explore why.";}
+ else $("insight").innerHTML="<strong>Explore your swing</strong>At "+p.speed+" mph, a smash factor of "+p.smash.toFixed(2)+" produces "+r.ball.toFixed(1)+" mph of ball speed. Try changing launch angle or backspin without changing your swing speed.";
+ draw();
+}
+const canvas=$("trajectory"),ctx=canvas.getContext("2d");
+function draw(progress=1){
+ if(!current)return;
+ const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1,w=rect.width,h=rect.height;
+ if(!w||!h)return;
+ canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);
+ const left=49,right=16,top=20,bottom=40,pw=w-left-right,ph=h-top-bottom;
+ const r=current.result,c=comparison?.result;
+ const maxX=Math.max(100,Math.ceil(Math.max(r.total,c?.total||0)/50)*50);
+ const maxY=Math.max(30,Math.ceil(Math.max(r.peak,c?.peak||0)/30)*30);
+ const X=x=>left+x/maxX*pw,Y=y=>top+ph-y/maxY*ph;
+ ctx.fillStyle="#eaf2e4";ctx.fillRect(left,Y(0),pw,5);ctx.font="11px Arial";ctx.textAlign="right";ctx.textBaseline="middle";
+ for(let i=0;i<=4;i++){const y=maxY*i/4;ctx.strokeStyle="#dbe5d7";ctx.beginPath();ctx.moveTo(left,Y(y));ctx.lineTo(w-right,Y(y));ctx.stroke();ctx.fillStyle="#65736b";ctx.fillText(Math.round(y),left-7,Y(y));}
+ ctx.textAlign="center";ctx.textBaseline="top";
+ for(let i=0;i<=4;i++){const x=maxX*i/4;ctx.strokeStyle="#dbe5d7";ctx.beginPath();ctx.moveTo(X(x),top);ctx.lineTo(X(x),Y(0));ctx.stroke();ctx.fillStyle="#65736b";ctx.fillText(Math.round(x),X(x),Y(0)+10);}
+ ctx.fillText("Distance (yd)",left+pw/2,h-14);ctx.save();ctx.translate(12,top+ph/2);ctx.rotate(-Math.PI/2);ctx.fillText("Height (ft)",0,0);ctx.restore();
+ function line(shot,color,dashed,f){
+   const pts=shot.points,end=Math.max(0,Math.min(pts.length-1,Math.floor((pts.length-1)*f)));
+   ctx.beginPath();ctx.moveTo(X(0),Y(0));for(let i=1;i<=end;i++)ctx.lineTo(X(pts[i].x),Y(pts[i].y*3));
+   ctx.lineWidth=3;ctx.strokeStyle=color;ctx.setLineDash(dashed?[6,5]:[]);ctx.stroke();ctx.setLineDash([]);
+   if(f>=1){ctx.beginPath();ctx.moveTo(X(shot.carry),Y(0));ctx.lineTo(X(shot.total),Y(0));ctx.lineWidth=4;ctx.globalAlpha=.55;ctx.stroke();ctx.globalAlpha=1;}
+   const last=pts[end];ctx.beginPath();ctx.arc(X(last.x),Y(last.y*3),5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle="white";ctx.lineWidth=1.5;ctx.stroke();
+ }
+ if(c)line(c,"#bd9855",true,1);line(r,"#285943",false,progress);
+ canvas.setAttribute("aria-label","Flight chart: carry "+Math.round(r.carry)+" yards, maximum height "+Math.round(r.peak)+" feet"+(c?", comparison carry "+Math.round(c.carry)+" yards":""));
+}
+function renderHistory(){
+ const container=$("history");
+ if(!shots.length){container.innerHTML='<div class="empty">No shots yet. Launch your first drive.</div>';return;}
+ container.innerHTML='<table><thead><tr><th>Shot</th><th>Club speed</th><th>Ball speed</th><th>Carry</th><th>Total</th><th></th></tr></thead><tbody>'+shots.map((s,i)=>'<tr><td>'+s.number+'</td><td>'+s.settings.speed+' mph</td><td>'+Math.round(s.result.ball)+' mph</td><td>'+Math.round(s.result.carry)+' yd</td><td>'+Math.round(s.result.total)+' yd</td><td><button data-restore="'+i+'">Restore</button></td></tr>').join("")+'</tbody></table>';
+ container.querySelectorAll("[data-restore]").forEach(b=>b.addEventListener("click",()=>setSettings(shots[Number(b.dataset.restore)].settings)));
+}
+let shotNumber=0;
+$("launch").addEventListener("click",()=>{
+ cancelAnimationFrame(frame);shots.unshift({...current,number:++shotNumber});shots=shots.slice(0,10);renderHistory();
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){draw();return;}
+ animationStart=performance.now();function animate(now){const elapsed=Math.min(1,(now-animationStart)/1600);draw(elapsed);if(elapsed<1)frame=requestAnimationFrame(animate);}frame=requestAnimationFrame(animate);
+});
+$("compare").addEventListener("click",()=>{if(comparison){comparison=null;$("compare").textContent="Set comparison";}else{comparison=current;$("compare").textContent="Clear comparison";}update();});
+$("reset").addEventListener("click",()=>{comparison=null;$("compare").textContent="Set comparison";setSettings(Object.fromEntries(specs.map(s=>[s.id,s.value])));});
+$("clear").addEventListener("click",()=>{shots=[];shotNumber=0;renderHistory();});
+document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>setSettings(presets[b.dataset.preset])));
+new ResizeObserver(()=>draw()).observe(canvas);update();renderHistory();
 </script>
-
 </body>
 </html>
