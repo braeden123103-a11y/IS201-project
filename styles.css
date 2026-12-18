@@ -48,4 +48,17 @@ img {
 
 .footer a {
     color: #173d2b;
+    
 }
+.photo-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.photo-section p {
+    font-size: 30px;
+    font-weight: bold;
+    color : darkgreen;
+}
+    
+
